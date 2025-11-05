@@ -1,0 +1,169 @@
+<%- include ('../partials/header') %>
+
+<div class="mt-6">
+  <form
+    action="/links/<%= link.short %>?_method=PUT"
+    method="POST"
+    class="editForm bg-white shadow-lg sm:rounded-lg"
+    novalidate
+  >
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+    <div class="space-y-8 divide-y divide-gray-200 p-6 sm:p-8">
+      <div class="space-y-6">
+        <div>
+          <h3 class="text-lg font-medium leading-6 text-gray-900">
+            Link Details
+          </h3>
+          <p class="mt-1 text-sm text-gray-500">
+            Update your link's memorable name.
+          </p>
+        </div>
+        <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:pt-5">
+          <label
+            for="linkName"
+            class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+            >Link Name</label
+          >
+          <div class="mt-1 sm:col-span-2 sm:mt-0">
+            <input
+              type="text"
+              name="name"
+              id="linkName"
+              class="block w-full appearance-none rounded-md border border-gray-300 px-3 py-2 placeholder-gray-400 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
+              value="<%= link.name %>"
+              required
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 space-y-6">
+        <div>
+          <h3 class="text-lg font-medium leading-6 text-gray-900">
+            Destination URLs
+          </h3>
+          <p class="mt-1 text-sm text-gray-500">
+            Add, remove, or update URLs. The percentages must add up to 100.
+          </p>
+        </div>
+        <div
+          class="hidden sm:grid grid-cols-12 gap-x-4 items-center px-1 pb-2 border-b border-gray-200"
+        >
+          <div class="sm:col-span-7">
+            <label class="block text-xs font-medium text-gray-500"
+              >Destination URL</label
+            >
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block text-xs font-medium text-gray-500"
+              >Percentage</label
+            >
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-medium text-gray-500"
+              >Actions</label
+            >
+          </div>
+        </div>
+        <div class="urls-container space-y-6 sm:space-y-5">
+          <% link.full.forEach((item, index) => { %>
+          <div
+            class="url-pair space-y-4 sm:space-y-0 sm:grid sm:grid-cols-12 sm:gap-x-4 sm:items-center <% if (index > 0) { %> border-t border-gray-200 pt-6 sm:pt-5 <% } %>"
+          >
+            <div class="sm:col-span-7">
+              <label class="sr-only">URL</label>
+              <input
+                type="url"
+                name="url"
+                value="<%= item.url %>"
+                class="block w-full appearance-none rounded-md border border-gray-300 px-3 py-2 placeholder-gray-400 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
+                required
+              />
+            </div>
+            <div class="sm:col-span-3">
+              <label class="sr-only">Percentage</label>
+              <div class="relative">
+                <input
+                  type="number"
+                  name="perc"
+                  value="<%= (item.perc * 100) %>"
+                  min="0"
+                  max="100"
+                  class="block w-full appearance-none rounded-md border border-gray-300 px-3 py-2 placeholder-gray-400 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
+                  required
+                />
+                <div
+                  class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3"
+                >
+                  <span class="text-gray-500 sm:text-sm">%</span>
+                </div>
+              </div>
+            </div>
+            <div class="sm:col-span-2 flex items-center space-x-3">
+              <input
+                type="text"
+                class="destination-num hidden w-8 text-center bg-gray-100 rounded-md border-gray-300 text-sm text-gray-500"
+                disabled
+              />
+              <button
+                type="button"
+                class="delete-btn rounded-md p-2 text-gray-400 hover:bg-red-100 hover:text-red-700"
+              >
+                <span class="sr-only">Delete</span>
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+          </div>
+          <% }) %>
+        </div>
+        <div class="pt-5">
+          <div class="flex justify-between items-center">
+            <button
+              type="button"
+              class="add-url-btn rounded-md border border-gray-300 bg-white py-2 px-3 text-sm font-medium leading-4 text-gray-700 shadow-sm hover:bg-gray-50"
+            >
+              <i class="fa-solid fa-plus mr-2 text-gray-400"></i>Add URL
+            </button>
+
+            <div class="flex items-center space-x-2">
+              <span class="text-sm font-medium text-gray-700">
+                <span class="auto-manual-label font-semibold">Auto</span>
+                <i
+                  class="fa-solid fa-circle-question text-gray-400 ml-1"
+                  title="Auto: Percentages are divided equally. Manual: Set percentages yourself."
+                ></i>
+              </span>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" class="sr-only peer auto-calc-toggle" />
+                <div
+                  class="w-11 h-6 bg-gray-200 rounded-full peer peer-focus:ring-2 peer-focus:ring-indigo-300 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"
+                ></div>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="flex items-center justify-between bg-gray-50 p-4 sm:px-6 rounded-b-lg border-t border-gray-200"
+    >
+      <div class="flex items-center">
+        <i
+          class="fa-solid fa-circle-exclamation text-red-500 hidden error-icon"
+        ></i>
+        <p class="error-message ml-2 text-sm font-medium text-red-600"></p>
+      </div>
+      <div class="flex justify-end">
+        <button
+          type="submit"
+          class="inline-flex justify-center rounded-md border border-transparent bg-indigo-600 py-2 px-4 text-sm font-medium text-white shadow-sm hover:bg-indigo-700"
+        >
+          Update Link
+        </button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<%- include ('../partials/footer') %>

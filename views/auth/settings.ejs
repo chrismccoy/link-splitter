@@ -1,0 +1,88 @@
+<%- include ('../partials/header') %>
+
+<div class="mt-6">
+  <div class="mx-auto max-w-2xl">
+    <div class="bg-white shadow-lg sm:rounded-lg">
+      <form
+        action="/reset?_method=PUT"
+        method="POST"
+        class="p-6 sm:p-8"
+        novalidate
+      >
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+        <div class="space-y-6">
+          <div>
+            <label
+              for="username"
+              class="block text-sm font-medium text-gray-700"
+              >Username</label
+            >
+            <div class="mt-1">
+              <input
+                type="text"
+                name="username"
+                id="username"
+                class="block w-full appearance-none rounded-md border border-gray-300 px-3 py-2 placeholder-gray-400 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
+                value="<%= username %>"
+                required
+              />
+            </div>
+          </div>
+
+          <div>
+            <label
+              for="oldPassword"
+              class="block text-sm font-medium text-gray-700"
+              >Old Password</label
+            >
+            <div class="mt-1">
+              <input
+                type="password"
+                name="oldPassword"
+                id="oldPassword"
+                autocomplete="current-password"
+                class="block w-full appearance-none rounded-md border border-gray-300 px-3 py-2 placeholder-gray-400 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
+                required
+              />
+            </div>
+          </div>
+
+          <div>
+            <label
+              for="newPassword"
+              class="block text-sm font-medium text-gray-700"
+              >New Password</label
+            >
+            <div class="mt-1">
+              <input
+                type="password"
+                name="newPassword"
+                id="newPassword"
+                autocomplete="new-password"
+                class="block w-full appearance-none rounded-md border border-gray-300 px-3 py-2 placeholder-gray-400 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
+                placeholder="Leave blank to keep current password"
+                minlength="5"
+              />
+              <p class="mt-2 text-xs text-gray-500">
+                Must be at least 5 characters long if you choose to change it.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 border-t border-gray-200 pt-5">
+          <div class="flex justify-end">
+            <button
+              type="submit"
+              class="inline-flex justify-center rounded-md border border-transparent bg-indigo-600 py-2 px-4 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+            >
+              Update Settings
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<%- include ('../partials/footer') %>

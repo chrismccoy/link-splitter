@@ -1,0 +1,111 @@
+<% const firstUrl = link.full[0]; %> <% const otherUrls = link.full.slice(1); %>
+<% const rowSpan = link.full.length; %>
+
+<tr class="hover:bg-gray-50" data-slug="<%= link.short %>">
+  <td class="px-6 py-4 align-top" rowspan="<%= rowSpan %>">
+    <div class="flex h-full flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between">
+          <div class="text-sm font-bold text-indigo-600"><%= link.name %></div>
+          <div class="flex flex-shrink-0 items-center space-x-3">
+            <% if (page === 'dashboard') { %>
+            <a
+              href="/links/<%= link.short %>/edit"
+              class="text-gray-400 hover:text-indigo-600"
+              title="Edit"
+            >
+              <i class="fa-solid fa-pencil"></i>
+            </a>
+            <a
+              href="#"
+              class="text-gray-400 hover:text-indigo-600 link-slug-copy"
+              title="Copy Link"
+            >
+              <i class="fa-solid fa-copy"></i>
+            </a>
+
+            <button
+              type="button"
+              class="text-gray-400 hover:text-red-600"
+              title="Delete/Archive"
+              data-id="<%= link.short %>"
+              data-toggle="modal"
+              data-target="#dashboardModal"
+            >
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+            <% } else if (page === 'archive') { %>
+            <button
+              type="button"
+              class="restore-btn text-gray-400 hover:text-indigo-600"
+              title="Restore"
+              data-action="/archive/restore/<%= link.short %>?_method=PUT"
+            >
+              <i class="fa-solid fa-undo"></i>
+            </button>
+            <button
+              type="button"
+              class="text-gray-400 hover:text-red-600"
+              title="Delete Permanently"
+              data-id="<%= link.short %>"
+              data-toggle="modal"
+              data-target="#archiveModal"
+            >
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+            <% } %>
+          </div>
+        </div>
+        <a
+          href="/<%= link.short %>"
+          target="_blank"
+          class="mt-1 block text-sm text-gray-500 hover:text-indigo-600"
+        >
+          <span class="host-name"></span>/<%= link.short %>
+        </a>
+      </div>
+      <div class="mt-2 text-xs text-gray-400">
+        Created <%= moment(link.created_at).fromNow() %>
+      </div>
+    </div>
+  </td>
+  <td class="px-6 py-4 align-top text-sm text-gray-500" rowspan="<%= rowSpan %>">
+    <%= link.clicks %>
+  </td>
+  <% if (firstUrl) { %>
+  <td class="px-6 py-4 align-top text-sm text-gray-800 truncate max-w-xs">
+    <a
+      href="<%= firstUrl.url %>"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="hover:underline"
+      ><%= firstUrl.url %></a
+    >
+  </td>
+  <td class="px-6 py-4 align-top text-sm text-gray-500">
+    <%= firstUrl.visits %>
+  </td>
+  <td class="px-6 py-4 align-top text-sm text-gray-500">
+    <%= (firstUrl.perc * 100).toFixed(0) %>%
+  </td>
+  <% } %>
+</tr>
+<% otherUrls.forEach(urlDetail => { %>
+<tr class="hover:bg-gray-50">
+  <td class="px-6 py-4 align-top text-sm text-gray-800 truncate max-w-xs">
+    <a
+      href="<%= urlDetail.url %>"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="hover:underline"
+      ><%= urlDetail.url %></a
+    >
+  </td>
+  <td class="px-6 py-4 align-top text-sm text-gray-500">
+    <%= urlDetail.visits %>
+  </td>
+  <td class="px-6 py-4 align-top text-sm text-gray-500">
+    <%= (urlDetail.perc * 100).toFixed(0) %>%
+  </td>
+</tr>
+<% }) %>

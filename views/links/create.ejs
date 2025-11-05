@@ -1,0 +1,127 @@
+<%- include ('../partials/header') %>
+
+<div class="mt-6">
+  <form
+    action="/create"
+    method="POST"
+    class="createForm bg-white shadow-lg sm:rounded-lg"
+    novalidate
+  >
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+    <div class="space-y-8 divide-y divide-gray-200 p-6 sm:p-8">
+      <div class="space-y-6">
+        <div>
+          <h3 class="text-lg font-medium leading-6 text-gray-900">
+            Link Details
+          </h3>
+          <p class="mt-1 text-sm text-gray-500">
+            Give your link a memorable name. This will only be visible to you.
+          </p>
+        </div>
+        <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:pt-5">
+          <label
+            for="linkName"
+            class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+            >Link Name</label
+          >
+          <div class="mt-1 sm:col-span-2 sm:mt-0">
+            <input
+              type="text"
+              name="name"
+              id="linkName"
+              class="block w-full appearance-none rounded-md border border-gray-300 px-3 py-2 placeholder-gray-400 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
+              placeholder="e.g., Summer Marketing Campaign"
+              required
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 space-y-6">
+        <div>
+          <h3 class="text-lg font-medium leading-6 text-gray-900">
+            Destination URLs
+          </h3>
+          <p class="mt-1 text-sm text-gray-500">
+            Add one or more URLs to redirect to. The percentages must add up to
+            100.
+          p>
+        </div>
+        <div
+          class="hidden sm:grid grid-cols-12 gap-x-4 items-center px-1 pb-2 border-b border-gray-200"
+        >
+          <div class="sm:col-span-7">
+            <label class="block text-xs font-medium text-gray-500"
+              >Destination URL</label
+            >
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block text-xs font-medium text-gray-500"
+              >Percentage</label
+            >
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-medium text-gray-500"
+              >Actions</label
+            >
+          </div>
+        </div>
+        <div class="urls-container space-y-6 sm:space-y-5">
+        </div>
+        <div class="pt-5">
+          <div class="flex justify-between items-center">
+            <button
+              type="button"
+              class="add-url-btn rounded-md border border-gray-300 bg-white py-2 px-3 text-sm font-medium leading-4 text-gray-700 shadow-sm hover:bg-gray-50"
+            >
+              <i class="fa-solid fa-plus mr-2 text-gray-400"></i>Add URL
+            </button>
+
+            <div class="flex items-center space-x-2">
+              <span class="text-sm font-medium text-gray-700">
+                <span class="auto-manual-label font-semibold">Auto</span>
+                <i
+                  class="fa-solid fa-circle-question text-gray-400 ml-1"
+                  title="Auto: Percentages are divided equally. Manual: Set percentages yourself."
+                ></i>
+              </span>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" class="sr-only peer auto-calc-toggle" />
+                <div
+                  class="w-11 h-6 bg-gray-200 rounded-full peer peer-focus:ring-2 peer-focus:ring-indigo-300 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"
+                ></div>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="flex items-center justify-between bg-gray-50 p-4 sm:px-6 rounded-b-lg border-t border-gray-200"
+    >
+      <div class="flex items-center">
+        <i
+          class="fa-solid fa-circle-exclamation text-red-500 hidden error-icon"
+        ></i>
+        <p class="error-message ml-2 text-sm font-medium text-red-600"></p>
+      </div>
+      <div class="flex justify-end space-x-3">
+        <button
+          type="button"
+          class="reset-btn rounded-md border border-gray-300 bg-white py-2 px-4 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50"
+        >
+          Reset
+        </button>
+        <button
+          type="submit"
+          class="inline-flex justify-center rounded-md border border-transparent bg-indigo-600 py-2 px-4 text-sm font-medium text-white shadow-sm hover:bg-indigo-700"
+        >
+          Create Link
+        </button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<%- include ('../partials/footer') %>

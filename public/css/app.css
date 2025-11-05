@@ -1,0 +1,68 @@
+body {
+  font-family: "Inter", sans-serif;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1050;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  outline: 0;
+}
+.modal.show {
+  display: block;
+}
+.modal-dialog {
+  position: relative;
+  width: auto;
+  margin: 1.75rem auto;
+  max-width: 500px;
+}
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1040;
+  width: 100vw;
+  height: 100vh;
+  background-color: #000;
+}
+.modal-backdrop.fade {
+  opacity: 0;
+}
+.modal-backdrop.show {
+  opacity: 0.5;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  background-color: #d1d5db;
+  width: 44px;
+  height: 24px;
+  border-radius: 9999px;
+  transition: background-color 0.2s ease-in-out;
+}
+.toggle-handler {
+  display: block;
+  background-color: white;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  margin-left: 2px;
+  transition: transform 0.2s ease-in-out;
+  box-shadow:
+    0 1px 3px 0 rgba(0, 0, 0, 0.1),
+    0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+.auto-calc-toggle:checked + .toggle-label {
+  background-color: #4f46e5;
+}
+.auto-calc-toggle:checked + .toggle-label .toggle-handler {
+  transform: translateX(20px);
+}
